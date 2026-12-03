@@ -2,6 +2,8 @@
 
 Deslop UI with a grading loop. A skill that removes the machine-made look from a product interface. It works by subtraction: fewer words, fewer controls, fewer boxes, each measured against a written design contract, so a stranger still understands every screen in three seconds.
 
+[Install the design skill directory for Codex or Antigravity](#install-the-design-skill-directory)
+
 It covers:
 
 - **Twelve values** distilled from Apple's Human Interface Guidelines, Dieter Rams' principles, Nielsen's heuristics, the Laws of UX, calm technology, inclusive design and WCAG, each with a question to ask and a way to check it.
@@ -15,7 +17,43 @@ It covers:
 - **A structural check script** that reads computed styles in a real browser and counts the patterns above, including text that fails AA contrast, and reports which Floor rules fail.
 - **An optional grading loop**: each round, 10 blind expert jurors score every unit on six dimensions from 1 to 10, a script averages them, an Oracle turns their fixes into one ranked brief, and the build repeats until the score you set or a plateau. The skill asks before turning it on.
 
-## Requirements
+## Install the design skill directory
+
+[Browse skills](skills.html) · [Pinned sources](skills.lock.json)
+
+Run these commands from the project where you want the skills. Both [Codex](https://developers.openai.com/codex/skills/) and [Google Antigravity](https://antigravity.google/docs/skills) read the same project folder, `.agents/skills`. You need Python 3.9+, Git 2.27+ and internet access. On Windows, substitute `py -3` for `python3` if needed.
+
+```sh
+git clone https://github.com/vayiqi/deslopui.git ../deslopui-installer
+python3 ../deslopui-installer/install.py --all
+python3 ../deslopui-installer/install.py --all --install
+```
+
+The first Python command previews the changes offline. The second downloads the full catalog. For a smaller install, choose one of these alternatives.
+
+```sh
+python3 ../deslopui-installer/install.py --list
+python3 ../deslopui-installer/install.py --skill deslop-ui impeccable ui-ux-pro-max --install
+python3 ../deslopui-installer/install.py --category mobile --category type --install
+```
+
+For all projects, choose the command for your app.
+
+```sh
+python3 ../deslopui-installer/install.py --global codex --all --install
+python3 ../deslopui-installer/install.py --global antigravity --all --install
+```
+
+Codex uses `~/.agents/skills` globally. Antigravity uses `~/.gemini/config/skills`. Reopen your project or restart the app if new skills do not appear.
+
+### What gets installed
+
+- Each skill comes from a pinned GitHub revision. Use `--list` to inspect sources. Review third-party instructions, scripts and licenses before use. The installer copies files without running skill scripts or installing their dependencies.
+- The installer gives each skill a unique local name and copies its folder, including bundled references. Some skills need a particular agent, companion files outside that folder, separate tools or a service account. Follow the upstream setup for those features.
+- Existing folders are skipped. Rerun after an interrupted download to pick up missing skills. To remove a skill, delete its installed folder after checking the `.deslop-source` file and saving local edits. To replace one, move its folder aside and rerun the installer.
+- The full catalog of 472 skills used about 419 MiB in testing. Allow extra space for temporary downloads. Similar skills may overlap, and an app may limit how many it loads. Select a category or invoke a specific skill by name when needed.
+
+## Deslop UI grading loop requirements
 
 - Node 20 or later (Playwright needs it).
 - Playwright with Chromium, for the structural check and for jurors to open your product:
