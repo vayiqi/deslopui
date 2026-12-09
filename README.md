@@ -1,6 +1,28 @@
-# deslopui
+# Deslop UI 2.0
 
-Deslop UI with a grading loop. A skill that removes the machine-made look from a product interface. It works by subtraction: fewer words, fewer controls, fewer boxes, each measured against a written design contract, so a stranger still understands every screen in three seconds.
+One installable design skill for researching a flow, choosing a visual direction, improving the implementation and checking the result in a browser. The existing structural checks, design contract and optional blind grading loop remain available.
+
+[Field guide](deslop-ui/references/studio.md) · [Seven sources](deslop-ui/references/sources.json) · [Skill](deslop-ui/SKILL.md)
+
+## Install just Deslop UI
+
+Run from your project. If upgrading, first move your old `.agents/skills/deslop-ui` outside the skills directory and preserve any local edits. The installer skips existing folders.
+
+```sh
+git clone https://github.com/vayiqi/deslopui.git ../deslopui-v2
+python3 ../deslopui-v2/install.py --skill deslop-ui --install
+```
+
+Restart your agent and ask it to use deslop-ui on a specific task. The five upstream skills remain individually available in the catalog. ThinkUI and Uizze are optional reference providers. No subscriptions are required.
+
+## What changed in 2.0
+
+- **Brief and plan** turn sourced examples into decisions, rejected alternatives and tests.
+- **Capture** records three browser profiles, screenshots, type and surface styles, structural failures and potential issues with motion, labels, clipping and navigation.
+- **Compare** creates a portable side-by-side HTML board, flags changes and returns a nonzero exit status for measured Floor failures in the candidate.
+- **Field guide** covers art direction, optical alignment, interrupted interactions, accessible recovery, localisation and regressions. Human judgment stays separate from automated observations.
+
+Run `node deslop-ui/scripts/studio.mjs --help` from this repository. See the field guide for a complete example.
 
 [Install the design skill directory for Codex or Antigravity](#install-the-design-skill-directory)
 
@@ -11,7 +33,7 @@ It covers:
 - **Structural rules**: no control inside a control, no chip inside a chip, no card inside a card, no one-side colour stripes, no decorative dividers, no fact said twice, no stacked feature blocks.
 - **Floor and reflex checks** for type, copy, colour, motion and touch targets.
 - **Accessible colour**: WCAG 2.2 AA contrast for text (4.5:1, large 3:1), controls, icons and focus rings (3:1), no meaning by colour alone, colour-blind and forced-colours checks, scrims for text over images.
-- **A build order** for new products: key visual, then the home page, then a fresh-reviewer ship/fix gate, then everything else.
+- **A build order** that tests the defining screen before extending its design system.
 - **A review rubric** for fresh, no-context reviewers, with six dimensions (system, colour, type, layout, text, specificity) scored 1–10 and P0–P3 severity. The same scoring runs inside the loop.
 - **Video rules** for product films: explain with the frame, not with captions.
 - **A structural check script** that reads computed styles in a real browser and counts the patterns above, including text that fails AA contrast, and reports which Floor rules fail.
@@ -89,7 +111,7 @@ Copy-Item -Recurse $env:TEMP\deslopui\deslop-ui .claude\skills\
 Copy-Item $env:TEMP\deslopui\deslop-ui\agents\*.md .claude\agents\
 ```
 
-Restart Claude Code so it sees the new agents. It loads the skill when you ask for a de-slop, taste or "this looks AI-generated" pass, or you can name it: "use deslop-ui on the settings page". It asks whether to run the grading loop before it starts.
+Restart Claude Code so it sees the new agents. It loads the skill when you ask for a de-slop, taste or "this looks AI-generated" pass, or you can name it: "use deslop-ui on the settings page". A single pass is the default.
 
 Point it, and the jurors, at a local build, a staging site or a test account. They use the product for real. The skill tells them never to create, change or send anything other people can see, or anything that costs money, and asks before letting them browse a live production site read-only. A staging site is the safe default.
 
@@ -156,7 +178,7 @@ What it does not measure: anything below the first view (use `--click` to reach 
 
 ## Grading loop
 
-When you start a pass, the skill asks whether to run the loop and, in the same message, for the target score (default 8.5), the round limit (default 6), jurors per round, the URL, a test account if needed, a one-sentence product description, the units to score and the domain expert for lens 6. Each round:
+When you opt into grading, supply the target score (default 8.5), the round limit (default 6), jurors per round, the URL, a test account if needed, a one-sentence product description, the units to score and the domain expert for lens 6. Each round:
 
 1. 10 new `deslop-juror` agents, each with a different expert lens (product designer, interaction designer, typographer, accessibility, brand, domain expert, first-time user, mobile, motion, copy), open the product blind and score each unit 1–10 on SYS, COL, TYP, LAY, TXT and SPEC, with fixes.
 2. `aggregate.mjs` checks every juror file, averages them (dropping the highest and lowest), caps each unit at its weakest dimension + 1.5 and at 7.0 if its screen fails the structural Floor, and decides: continue, target reached, plateau, or round limit.

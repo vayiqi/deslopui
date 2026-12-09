@@ -1,21 +1,39 @@
 {
   "name": "deslopui",
-  "version": "1.0.0",
-  "description": "A skill that removes the machine-made look from a product UI by subtraction, with a structural check and an opt-in blind grading loop.",
+  "version": "2.0.0",
+  "description": "Design, inspect and improve product interfaces with reference briefs, browser evidence, comparison boards and optional blind grading.",
   "license": "MIT",
   "author": "Yiqi Zhao",
-  "repository": { "type": "git", "url": "git+https://github.com/vayiqi/deslopui.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vayiqi/deslopui.git"
+  },
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "bin": {
     "deslop-check": "deslop-ui/scripts/structure-check.mjs",
-    "deslop-aggregate": "deslop-ui/scripts/aggregate.mjs"
+    "deslop-aggregate": "deslop-ui/scripts/aggregate.mjs",
+    "deslop-studio": "deslop-ui/scripts/studio.mjs"
   },
-  "files": ["deslop-ui", "README.md", "LICENSE"],
+  "files": [
+    "deslop-ui",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test"
   },
-  "peerDependencies": { "playwright": ">=1.40" },
-  "peerDependenciesMeta": { "playwright": { "optional": true } },
-  "devDependencies": { "playwright": "1.63.0" }
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
 }

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "ThinkUI",
+    "source": "https://www.skills.sh/site/thinkui.xyz/thinkui",
+    "evidence": "public documentation",
+    "probe": "Trace entry, decision and recovery across one comparable flow. Record missing steps."
+  },
+  {
+    "name": "Uizze",
+    "source": "https://uizze.com/docs",
+    "evidence": "public documentation",
+    "probe": "Find a matching task and platform. Separate exact evidence from adjacent examples."
+  },
+  {
+    "name": "Taste Skill",
+    "source": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md",
+    "evidence": "pinned skill source",
+    "probe": "Compare two compositions with the same content. Name the product detail that makes the stronger one recognisable."
+  },
+  {
+    "name": "Emil Design Engineering",
+    "source": "https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/emil-design-eng/SKILL.md",
+    "evidence": "pinned skill source",
+    "probe": "Interrupt a transition, reverse it and reopen. Check the anchor, timing, focus return and reduced motion."
+  },
+  {
+    "name": "Web Design Guidelines",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md",
+    "evidence": "pinned skill source",
+    "probe": "Complete the task by keyboard, trigger an error, correct it and return via Back. Cite the component and failing state."
+  },
+  {
+    "name": "Impeccable",
+    "source": "https://github.com/pbakaus/impeccable/blob/33b3a1724d2b6af8bb89c3a26058d36129cb0583/.agents/skills/impeccable/SKILL.md",
+    "evidence": "pinned skill source",
+    "probe": "Rank the most costly confusion, change one shared primitive and retest its other consumers."
+  },
+  {
+    "name": "Make Interfaces Feel Better",
+    "source": "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md",
+    "evidence": "pinned skill source",
+    "probe": "Inspect icon ink, nested curves and moving digits at actual size. Compare rest, press and focus without shifting layout."
+  }
+]
