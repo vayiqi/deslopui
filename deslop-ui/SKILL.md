@@ -1,11 +1,27 @@
 ---
 name: deslop-ui
-description: Remove the machine-made look from a product UI by subtraction, measured against a written design contract. Use for a de-slop, taste or "looks AI-generated" pass on a live site or app, or before building a new product's first screens.
+description: Design, redesign, audit or polish product UI. Use for reference research, art direction, design systems, interaction and motion, accessibility, responsive checks, before/after evidence, or a de-slop pass on generic AI interfaces.
+metadata:
+  version: "2.0.0"
 ---
 
 # Deslop UI
 
-The job is subtraction. A pass is judged by what it removes while a stranger still understands each screen in three seconds. Never fix confusion by adding tooltips, coach marks, "?" buttons, helper text or features. Remove whatever causes it.
+Start with the task people must finish. Preserve useful information, affordances and the product’s identity. Remove competing signals. Add missing feedback or recovery when subtraction alone leaves people stuck. Use three seconds as a first-impression test, then verify the complete task.
+
+## Choose the work
+
+Read the applicable sections of the [field guide](references/studio.md). Use the smallest pass that answers the request. Preserve explicit project constraints and document exceptions to aesthetic defaults. Never waive accessibility to meet a style budget.
+
+| Request | Action | Evidence |
+|---|---|---|
+| Research or new direction | Trace comparable flows, build a brief, compare two compositions | Sourced observations, rejected choices, decision |
+| Improve an existing product | Find the first failed task step, then change its shared component | Same state before and after, affected consumers |
+| Polish interaction | Inspect optical details and exercise the state transitions | Keyboard, pointer, touch and reduced-motion observations |
+| Audit only | Capture and rank issues without editing the product | Reproduction, impact, owner, proposed fix and retest |
+| Verify a release | Run the matrix and compare with the last accepted build | Board, remaining blockers and untested states |
+
+Keep reference material and previous verdicts away from blind reviewers. The [source map](references/sources.json) documents seven inputs. No external skill, subscription or MCP connection is required.
 
 This does not cover text that accessibility requires: a visible label on every input, the instructions a form needs to be filled in (format, required fields), error messages that name the problem and the fix (WCAG 3.3.1, 3.3.2, 3.3.3), and accessible names and descriptions (`aria-label`, `aria-describedby`; 4.1.2, 2.4.6). Those stay; write them short.
 
@@ -13,24 +29,26 @@ This does not cover text that accessibility requires: a visible label on every i
 
 **Safety.** Anyone who opens the product for this skill (you, a reviewer, a juror) uses a local build or a staging URL, with a test account if needed. Never do anything that creates, changes or sends data other people can see or that costs money: no sign-ups on a live product, no submitted forms, orders, payments, posts, reviews, comments, messages, invites, deletes or settings changes. Where the main task ends in one of those, stop at the last step before it. If the user can only give a live production URL, say that jurors will browse it read-only, and get their OK first.
 
-**Before you start, ask the user whether to run the grading loop.** The loop adds 10 blind expert jurors and an Oracle each round and repeats until a target score or a plateau, so it costs many times a single pass. Ask every time; never turn it on by default. Ask the loop inputs listed under "Grading loop" in the same message, so the user answers once; then run without further questions. If the answer is no, do a single pass and stop after step 6. For a new product, the loop starts only after the home page passes the home gate, since before that there is nothing to grade.
+Default to one pass. Run paid or delegated grading only with user authorisation and available agents. For an explicitly requested loop, collect missing inputs together. When independent review is unavailable, mark it pending and continue the requested implementation and local verification. Never invent a juror or a score.
 
 The rules below come from twelve values, distilled from Apple's Human Interface Guidelines, Dieter Rams, Nielsen's heuristics, the Laws of UX, calm technology and inclusive design. When a rule does not cover a case, decide by [references/values.md](references/values.md).
 
-Two entry points:
+For implementation work choose an entry point. For a scoped critique or component change, limit these steps to the affected flow.
 
 - **Existing product**: follow steps 1 to 6.
-- **New product or full redesign**: write the contract (step 1), then build the key visual, then the home page only. Pass the home gate (step 6) before building any other page, and reuse the home page's tokens everywhere after that.
+- **New product or full redesign**: write the contract (step 1), then build the defining screen and its primary interaction. For a marketing site this is usually the home page. Review it before extending the system to other screens.
 
 ## 1. Write the design contract first
 
 Look for `DESIGN.md` at the product root. If it is missing, write it before touching a screen, from the live code for an existing product, or from scratch for a new one. Use [references/design-contract.md](references/design-contract.md). Every value you write later comes from it. A value that is not in the contract is a bug, unless the contract waives it with a reason.
 
-Gather 2 to 3 real screenshots or wireframes as references for the person building: the product's own UI first, then products in the same category that are admired. Build from pictures, never from adjectives alone. Reviewers never see these references.
+Gather 2 to 3 real screenshots or wireframes as references for the person building: the product's own UI first, then products in the same category that are admired. If references are unavailable, label the direction provisional and test it against the task. Reviewers never see these references.
 
 If another person or agent is working on the same screens, agree the split before editing: list your exact selectors and strings, and hand them these rules for their side.
 
 ## 2. Measure every state
+
+Use the [capture and comparison commands](references/studio.md) for repeatable evidence. Keep the same data, theme, locale and state across builds. Use the single-state tool below for authenticated fixtures, clicks and documented house waivers.
 
 Screenshot every screen in each state people actually see: first view, mid-task, success and failure, empty, and dialogs. Do this at desktop 1280×800 and phone 390×844, in every language the product ships. Use JPEG quality around 80 with the long edge at most 1024 px.
 
@@ -127,7 +145,7 @@ For each screen, list every element and string with its one job, and mark it kee
 
 ## 5. Build it so it sticks
 
-- Put each pass's CSS in one commented block named for the round, placed after the stylesheets it overrides. If later stylesheets win on specificity, give the block a stronger selector prefix instead of adding `!important` everywhere.
+- Fix the owning token or component. Check other consumers before promoting a shared change. Remove superseded overrides.
 - A `//` comment added in the middle of a line comments out the rest of that line. Use `/* */` mid-line, and run a syntax check after editing.
 - Run the product's own tests. Every flow must still be completable by someone who has never seen the product, using only what is on the screen.
 
@@ -137,11 +155,11 @@ For each screen, list every element and string with its one job, and mark it kee
 2. Look at every after screenshot yourself. A fix often exposes a new collision, such as a caption that now wraps onto the line above. Fix it in the same pass.
 3. Make a before/after board: the live version beside the new build, at desktop and phone sizes, with one short line per change.
 4. A score is optional outside the loop and costs one agent per reviewer: say so and ask before running any. Scores come only from fresh reviewers who have never seen the product, sized to the change as in [references/review-rubric.md](references/review-rubric.md). Never report a score you gave yourself.
-5. **Home gate (new products).** One fresh `deslop-juror` in gate mode (give it the word "gate") looks only at the first screen, on desktop and phone, and answers `ship` or `fix` with at most 5 one-line findings, worst first. Build other pages only after `ship`.
+5. **Home gate (new products).** One fresh `deslop-juror` in gate mode (give it the word "gate") looks only at the first screen, on desktop and phone, and answers `ship` or `fix` with at most 5 one-line findings, worst first. Record the verdict when independent review is authorised. Otherwise test locally and mark independent review pending.
 
 ## Grading loop (only when the user turned it on)
 
-Inputs, asked in the same message as the loop question: the target score (default 8.5), the round limit (default 6), jurors per round (default 10; 3–4 for a small change), the URL (local or staging), a test account or a Playwright storage-state file if screens sit behind a sign-in, one sentence on what the product is and who it is for, 3–12 units to score with a short name each, and the expert for lens 6. Then run without asking again until a stop. Work in `deslop-review/` at the product root, and commit the product's code at the end of every round with the round number in the message, one commit per unit changed, so a unit can be reverted on its own.
+Loop inputs, using supplied values and defaults where possible, are the target score (default 8.5), the round limit (default 6), jurors per round (default 10; 3–4 for a small change), the URL (local or staging), a test account or a Playwright storage-state file if screens sit behind a sign-in, one sentence on what the product is and who it is for, 3–12 units to score with a short name each, and the expert for lens 6. Then run without asking again until a stop. Work in `deslop-review/` at the product root, and commit the product's code at the end of every round with the round number in the message, one commit per unit changed, so a unit can be reverted on its own.
 
 Each round, with `R` the round folder (`deslop-review/round-N`):
 
