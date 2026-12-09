@@ -18,3 +18,27 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: python3 -m unittest discover -s tests
+  release-v2:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[ship-deslop-v2]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Package the standalone skill
+        run: |
+          test "$(node -p "require('./package.json').version")" = 2.0.0
+          cp LICENSE deslop-ui/
+          zip -qr deslop-ui-2.0.0.zip deslop-ui
+          sha256sum deslop-ui-2.0.0.zip > SHA256SUMS
+      - name: Publish the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0.0 deslop-ui-2.0.0.zip SHA256SUMS \
+            --target "$GITHUB_SHA" --title "Deslop UI 2.0" \
+            --notes "Reference briefs, interaction and responsive checks, and portable before/after reports. Includes the original design contract, structural checks and optional blind grading. See the README for installation and upgrades."
